@@ -1,0 +1,30 @@
+---
+// Background drawing: routes joining at nodes, for supply chains and software.
+// Each route is a list of corners. Segments alternate between horizontal and vertical,
+// which lets motion.js slide them sideways to keep the drawing live.
+const routes = [
+  [[-20, 96], [650, 96], [650, 330], [1040, 330], [1040, 96], [1460, 96]],
+  [[620, 880], [620, 670], [730, 670], [730, 430], [1460, 430]],
+  [[420, -20], [420, 220], [850, 220], [850, 590], [1200, 590], [1200, 880]],
+  [[-20, 800], [780, 800], [780, 560], [1010, 560], [1010, 760], [1460, 760]],
+  [[1290, -20], [1290, 350], [930, 350], [930, 880]],
+];
+// Nodes sit on a route: [route, segment, how far along that segment]
+const nodes = [[2, 0, 0.48], [0, 1, 0.5], [0, 3, 0.68], [1, 2, 0.5], [2, 2, 0.49], [4, 0, 0.54], [3, 1, 0.46], [1, 0, 0.43], [2, 4, 0.52], [4, 2, 0.66]];
+
+const path = (points) => points.map(([x, y], i) => {
+  if (!i) return `M${x} ${y}`;
+  if (i === points.length - 1) return `L${x} ${y}`;
+  const toward = ([a, b]) => { const d = Math.hypot(a - x, b - y); return `${x + ((a - x) / d) * 30} ${y + ((b - y) / d) * 30}`; };
+  return `L${toward(points[i - 1])}Q${x} ${y} ${toward(points[i + 1])}`;
+}).join('');
+const place = ([r, s, f]) => routes[r][s].map((value, axis) => value + (routes[r][s + 1][axis] - value) * f);
+---
+<svg class="routes" viewBox="0 0 1440 860" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true" data-routes={JSON.stringify(routes)}>
+  {routes.map((points) => <path class="route" d={path(points)} />)}
+  {routes.map((points) => <path class="pulse" d={path(points)} pathLength="1" />)}
+  {nodes.map((node, i) => {
+    const [x, y] = place(node);
+    return <g data-node={node.join()} transform={`translate(${x} ${y})`}>{i % 3 === 0 ? <rect x="-8" y="-8" width="16" height="16" rx="4" /> : <circle r="6" />}</g>;
+  })}
+</svg>

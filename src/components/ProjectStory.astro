@@ -1,0 +1,9 @@
+---
+const { project } = Astro.props;
+const { story } = project;
+---
+{story && <dl class="story">
+  <div><dt>The need</dt><dd>{story.need}</dd></div>
+  <div><dt>What I built</dt><dd>{story.built}</dd></div>
+  <div><dt>What it gives</dt><dd>{story.result}</dd></div>
+</dl>}

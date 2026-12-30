@@ -1,0 +1,8 @@
+---
+import Icon from './Icon.astro';
+const { project } = Astro.props;
+---
+<div class="project-links">
+  {project.demo && <a href={project.demo} target="_blank" rel="noreferrer" aria-label={`Live: ${project.name}${project.login ? ', login required' : ''}`}>Live {project.login && <span class="login-note">(login required)</span>} <Icon name="arrow-up-right" size={16} /></a>}
+  {project.github && <a href={project.github} target="_blank" rel="noreferrer" aria-label={`Code: ${project.name} on GitHub`}>Code <Icon name="arrow-up-right" size={16} /></a>}
+</div>

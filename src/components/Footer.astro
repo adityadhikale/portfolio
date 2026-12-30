@@ -1,12 +1,28 @@
+---
+import Icon from './Icon.astro';
+import { site, navLinks } from '../data/profile';
+---
 <footer class="site-footer">
-  <div class="site-shell footer-grid">
-    <p class="footer-mark">AD<span>°</span></p>
-    <p>Web development, AI tools,<br />and operations.</p>
-    <div class="footer-links">
-      <a href="https://github.com/adityadhikale" target="_blank" rel="noreferrer">GitHub ↗</a>
-      <a href="https://www.linkedin.com/in/aditya-dhikale-674643288/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-      <a href="mailto:adityadhikale2003@gmail.com">Email ↗</a>
+  <div class="frame footer-grid">
+    <div class="footer-about">
+      <p class="brand"><span class="monogram" aria-hidden="true">AD</span><span>{site.name}</span></p>
+      <p>Web development, AI tools and operations. Based in Mumbai, India.</p>
+      <div class="button-row">
+        <a class="button small mint" href={site.linkedin} target="_blank" rel="noreferrer">LinkedIn <Icon name="arrow-up-right" size={15} /></a>
+        <a class="button small ghost" href={site.github} target="_blank" rel="noreferrer">GitHub <Icon name="arrow-up-right" size={15} /></a>
+      </div>
     </div>
-    <p class="footer-small">© 2026 Aditya Dhikale<br />Mumbai, India</p>
+    <nav aria-label="Footer">
+      <h2>Sections</h2>
+      <ul>{navLinks.map(([label, href]) => <li><a href={href}>{label}</a></li>)}</ul>
+    </nav>
+    <div>
+      <h2>Contact</h2>
+      <ul>
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><a href={site.resume} download="Aditya-Dhikale-Resume.pdf">Résumé PDF</a></li>
+      </ul>
+    </div>
+    <p class="footer-small">© 2026 {site.name}</p>
   </div>
 </footer>

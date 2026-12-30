@@ -1,0 +1,12 @@
+---
+// Decorative: the list below it holds the facts.
+import { layerPaths } from '../scripts/career-flow.js';
+const shapes = layerPaths();
+---
+<svg class="flow" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true">
+  {[3, 2, 1, 0].map((i) => <path class={`layer layer-${i + 1}`} data-layer={i} d={shapes[i]} />)}
+</svg>
+<script>
+  import { animate } from '../scripts/career-flow.js';
+  document.querySelectorAll('[data-career]').forEach(animate);
+</script>

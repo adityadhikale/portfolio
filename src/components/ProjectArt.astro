@@ -1,0 +1,67 @@
+---
+// One drawing per illustrated project. Classes map to palette colours in global.css:
+// n deep green, s green, r mint, c page, w white; l* are the same colours as lines.
+const { name } = Astro.props;
+---
+{name === 'crm' && (
+  <svg class="art" viewBox="0 0 520 380" aria-hidden="true">
+    <path class="lr" d="M150 92H232Q256 92 256 116V166Q256 190 280 190H330M150 190H330M150 288H232Q256 288 256 264V214Q256 190 280 190" />
+    {[92, 190, 288].map((y, i) => <g class="pop" style={`--i:${i * 2}`}>
+      <rect class="c" x="20" y={y - 34} width="170" height="68" rx="14" />
+      <circle class={i === 1 ? 'n' : 'r'} cx="54" cy={y} r="16" />
+      <rect class="n" x="82" y={y - 13} width={[78, 62, 88][i]} height="8" rx="4" />
+      <rect class="s o4" x="82" y={y + 5} width={[52, 74, 44][i]} height="7" rx="3.500" />
+    </g>)}
+    <rect class="n" x="318" y="66" width="182" height="248" rx="18" />
+    <circle class="r" cx="409" cy="114" r="24" />
+    <rect class="c" x="359" y="152" width="100" height="9" rx="4.500" />
+    {[192, 228, 264].map((y, i) => <g>
+      <rect class={i < 2 ? 'r' : 's'} x="342" y={y - 10} width="20" height="20" rx="6" />
+      {i < 2 && <path class="ln tick" pathLength="1" style={`--i:${i}`} d={`m347 ${y} 4 4 7 -8`} />}
+      <rect class="c o6" x="374" y={y - 4} width={[92, 72, 84][i]} height="8" rx="4" />
+    </g>)}
+  </svg>
+)}
+{name === 'parser' && (
+  <svg class="art" viewBox="0 0 520 300" aria-hidden="true">
+    <path class="r" d="M36 34h110l40 40v192H36z" />
+    <path class="s" d="M146 34v40h40z" />
+    {[100, 122, 144, 166, 188, 210, 232].map((y, i) => <rect class="n o6" x="56" y={y} width={[104, 80, 110, 64, 98, 86, 52][i]} height="7" rx="3.500" />)}
+    <path class="ls" d="M204 150h52m-14 -14 14 14-14 14" />
+    <rect class="n" x="280" y="44" width="216" height="212" rx="14" />
+    {[0, 1, 2, 3].map((r) => [0, 1, 2].map((c) => <rect class:list={['pop', r === 0 ? 'r' : c === 2 ? 'c' : 's']} style={`--i:${r * 3 + c}`} x={298 + c * 62} y={64 + r * 46} width="54" height="34" rx="6" />))}
+  </svg>
+)}
+{name === 'review' && (
+  <svg class="art" viewBox="0 0 440 220" aria-hidden="true">
+    <rect class="w" x="30" y="24" width="190" height="220" rx="12" />
+    <path class="ls thin" d="M30 64h190M30 104h190M30 144h190M30 184h190M93 24v220M156 24v220" />
+    <rect class="s" x="98" y="69" width="53" height="30" rx="4" /><rect class="n" x="161" y="149" width="54" height="30" rx="4" />
+    <rect class="n" x="180" y="72" width="230" height="172" rx="14" />
+    <rect class="r" x="202" y="94" width="92" height="10" rx="5" />
+    {[44, 70, 56, 92, 78].map((h, i) => <rect class:list={['grow', i === 3 ? 'c' : 'r']} style={`--i:${i}`} x={204 + i * 38} y={214 - h} width="24" height={h + 20} rx="5" />)}
+  </svg>
+)}
+{name === 'inventory' && (
+  <svg class="art" viewBox="0 0 440 220" aria-hidden="true">
+    {[[40, 1], [116, 2], [192, 3], [268, 2], [344, 1]].map(([x, n]) => Array.from({ length: n }).map((_, i) => <g class="drop" style={`--i:${(x - 40) / 76 + i * 5}`}>
+      <rect class={(x / 76 + i) % 2 < 1 ? 'n' : 's'} x={x} y={156 - i * 56} width="64" height="50" rx="8" />
+      <rect class="r" x={x + 25} y={156 - i * 56} width="14" height="18" />
+    </g>))}
+    <path class="ln" d="M20 212h400" />
+    <path class="ln dash" d="M20 92h400" />
+  </svg>
+)}
+{name === 'expense' && (
+  <svg class="art" viewBox="0 0 520 300" aria-hidden="true">
+    <circle class="ring s" cx="150" cy="150" r="88" />
+    <circle class="ring r sweep" cx="150" cy="150" r="88" pathLength="100" stroke-dasharray="46 54" transform="rotate(-90 150 150)" />
+    <circle class="ring c" cx="150" cy="150" r="88" pathLength="100" stroke-dasharray="18 82" transform="rotate(80 150 150)" />
+    {[70, 122, 174, 226].map((y, i) => <g>
+      <rect class="s" x="296" y={y - 18} width="200" height="40" rx="10" />
+      <circle class={i % 2 ? 'c' : 'r'} cx="318" cy={y + 2} r="8" />
+      <rect class="c o6" x="336" y={y - 2} width={[62, 84, 50, 72][i]} height="8" rx="4" />
+      <rect class="r" x={[446, 456, 440, 450][i]} y={y - 2} width={[34, 24, 40, 30][i]} height="8" rx="4" />
+    </g>)}
+  </svg>
+)}

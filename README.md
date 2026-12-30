@@ -8,10 +8,10 @@ A fast, static personal portfolio built with [Astro](https://astro.build) to sho
 
 ## Features
 
-- **Static and fast**: Pure Astro with no UI framework. The only JavaScript is a small script for the menu and scroll effects.
+- **Static and fast**: Pure Astro with no UI framework. The only JavaScript is a small script for the menu, experience tabs, copy button and scroll effects.
 - **Responsive**: Layout adapts from phones to wide desktops.
-- **Project showcase**: Ten projects with a description, tech-stack tags, and live and code links, all driven from one data file.
-- **Accessible**: Skip link, keyboard-visible focus outlines, Escape closes the mobile menu, and `prefers-reduced-motion` is respected.
+- **Project showcase**: One featured project, four illustrated cards and a compact list, all driven from one data file.
+- **Accessible**: Skip link, visible focus outlines, keyboard-operated tabs, a pause button for the moving background, readable without JavaScript, and `prefers-reduced-motion` is respected.
 - **SEO ready**: Canonical URL, Open Graph and Twitter cards, JSON-LD (`WebSite`, `Person`, `BreadcrumbList`), `sitemap.xml`, and `robots.txt`.
 - **Resume download**: Direct link to `public/resume.pdf`.
 
@@ -19,8 +19,8 @@ A fast, static personal portfolio built with [Astro](https://astro.build) to sho
 
 - **Astro**: Static site generator (`output: 'static'`)
 - **Plain CSS**: Single stylesheet with design tokens in `src/styles/global.css`
-- **Vanilla JS**: `public/motion.js` for the header, mobile menu, reveal-on-scroll, and the hero text rotator
-- **Google Fonts**: DM Sans, DM Mono, and Playfair Display
+- **Vanilla JS**: `public/motion.js` for the mobile menu, experience tabs, copy button, and animations
+- **Fonts**: Urbanist and DM Mono, self-hosted through Fontsource
 - **Netlify**: Hosting and deployment
 
 ## Getting Started
@@ -55,15 +55,16 @@ The dev server runs at `http://localhost:4321`.
 /public
   AD.svg             # Favicon
   resume.pdf         # Downloadable resume
-  motion.js          # Menu, scroll reveal, and hero rotator
+  motion.js          # Menu, tabs, copy button, scroll effects
   robots.txt
   sitemap.xml
   _redirects
 /src
   /assets/images     # Profile picture and social preview image
-  /components        # Header.astro, Footer.astro
+  /components        # Header, Footer, Icon, Routes, CareerFlow, ProjectArt, ProjectStory, ProjectLinks
   /data
     projects.js      # Single source of truth for the project list
+    profile.js       # Links, experience, education, skills, certifications
   /layouts
     BaseLayout.astro # <head>, SEO tags, JSON-LD, fonts
   /pages
@@ -86,12 +87,20 @@ netlify.toml
   stack: ['Next.js', 'Supabase'], // optional
   github: 'https://github.com/...', // optional
   demo: 'https://...',              // optional
+  tier: 'card',                     // optional: 'featured' or 'card', otherwise the compact list
+  login: true,                      // optional: labels the live link "login required"
+  crest: true,                      // optional: labelled "CREST internship" instead of "Personal project"
+  hidden: true,                     // optional: keeps the entry here but off the page
+  story: { need: '', built: '', result: '' }, // optional: three short lines, best on wide cards
+  art: 'parser',                    // drawing in ProjectArt.astro, needed when tier is set
 }
 ```
 
 Projects appear in the order listed, so put the most important first. Live and code links show up automatically when present.
 
-**Change text, education, or experience:** edit `src/pages/index.astro`.
+**Change experience, education, skills, or links:** edit `src/data/profile.js`. The About and hero text is in `src/pages/index.astro`.
+
+**Change colours:** edit the four colours at the top of `src/styles/global.css`.
 
 **Social preview image:** replace `src/assets/images/portfolio-preview.png`.
 

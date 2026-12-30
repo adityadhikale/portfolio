@@ -1,22 +1,15 @@
 ---
-const links = [
-  ['About', '#about'],
-  ['Projects', '#projects'],
-  ['Background', '#background'],
-  ['Contact', '#contact'],
-];
+import Icon from './Icon.astro';
+import { site, navLinks } from '../data/profile';
 ---
-
 <header class="site-header" data-header>
-  <div class="site-shell nav-wrap">
-    <a class="wordmark" href="/" aria-label="Aditya Dhikale home">AD<span>°</span></a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
-      <span class="sr-only">Toggle navigation</span>
-      <span></span><span></span>
-    </button>
-    <nav id="site-nav" class="site-nav" aria-label="Primary navigation" data-menu>
-      {links.map(([label, href]) => <a href={href}>{label}</a>)}
-      <a class="nav-cta" href="mailto:adityadhikale2003@gmail.com">Email me <span>↗</span></a>
-    </nav>
-  </div>
+  <a class="brand" href="/" aria-label={`${site.name} home`}><span class="monogram" aria-hidden="true">AD</span><span>{site.name}</span></a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+    <span class="sr-only">Menu</span><span class="bar"></span><span class="bar"></span>
+  </button>
+  <nav id="site-nav" class="site-nav" aria-label="Primary navigation" data-menu>
+    <div class="nav-links">{navLinks.map(([label, href]) => <a href={href}>{label}</a>)}</div>
+    <a class="nav-resume" href={site.resume} download="Aditya-Dhikale-Resume.pdf">Résumé PDF</a>
+    <a class="nav-contact" href="#contact">Contact <Icon name="chevron-right" size={16} /></a>
+  </nav>
 </header>

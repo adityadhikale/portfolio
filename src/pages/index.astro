@@ -1,9 +1,22 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import Routes from '../components/Routes.astro';
+import CareerFlow from '../components/CareerFlow.astro';
+import ProjectArt from '../components/ProjectArt.astro';
+import ProjectStory from '../components/ProjectStory.astro';
+import ProjectLinks from '../components/ProjectLinks.astro';
 import { projects } from '../data/projects';
-import profileImage from '../assets/images/profile/profile-picture.png';
+import { site, facts, experience, milestones, skills, education, certifications, leadership } from '../data/profile';
+import portrait from '../assets/images/profile/profile-picture.png';
+
+const featured = projects.find((project) => project.tier === 'featured');
+const cards = projects.filter((project) => project.tier === 'card');
+const origin = (project) => (project.crest ? 'CREST internship' : 'Personal project');
+const others = projects.filter((project) => !project.tier && !project.hidden);
 
 const schema = { '@context':'https://schema.org', '@graph':[
   { '@type':'WebSite', name:'Aditya Dhikale', url:'https://adityadhikale.netlify.app/', inLanguage:'en-IN' },
@@ -11,42 +24,130 @@ const schema = { '@context':'https://schema.org', '@graph':[
   { '@type':'BreadcrumbList', itemListElement:[{ '@type':'ListItem', position:1, name:'Home', item:'https://adityadhikale.netlify.app/' }] },
 ] };
 ---
-<BaseLayout title="Aditya Dhikale | Portfolio" description="Aditya Dhikale works across web products, AI tools, operations, and business management." schema={schema}>
+<BaseLayout title="Aditya Dhikale | Portfolio" description="Aditya Dhikale builds internal tools for finance and operations teams, from an investor CRM to statement parsing and report automation." schema={schema}>
   <Header />
   <main id="main-content">
-    <section class="hero">
-      <div class="orbit-art" data-orbit aria-hidden="true"><span class="orbit-dot orbit-dot-one"></span><span class="orbit-dot orbit-dot-two"></span><span class="orbit-core"></span></div>
-      <div class="site-shell hero-copy">
-        <p class="eyebrow reveal">Aditya Dhikale · Product, operations, and technology</p>
-        <h1 class="reveal">I work on <span class="hero-rotator" data-rotator>products that solve practical problems.</span></h1>
-        <p class="hero-intro reveal">I work across web development, AI tools, operations, and management. I care about the technical work and the people and processes around it.</p>
-        <div class="hero-bottom reveal">
-          <div class="hero-links"><a class="pill pill-acid" href="#projects">View projects <span>↓</span></a><a class="pill" href="/resume.pdf" download>Download résumé <span>↓</span></a></div>
-          <p class="hero-note">Computer science, data, and global business.</p>
+    <section class="hero frame">
+      <Routes />
+      <div class="hero-copy">
+        <h1 aria-label="Aditya Dhikale" data-name>{['Aditya', 'Dhikale'].map((word, row) => <span class="name-row" aria-hidden="true">{[...word].map((letter, i) => <span class="letter" data-letter={letter} style={`--i:${i + row * 2}`}><span>{letter}</span></span>)}</span>)}</h1>
+        <p class="hero-role"><span class="role-chip">{site.role}</span><span class="hero-place"><Icon name="pin" size={18} /> CREST Capital, Mumbai</span></p>
+        <p class="hero-intro">I build the internal tools that finance and operations teams run on.</p>
+        <div class="button-row">
+          <a class="button primary" href={site.resume} download="Aditya-Dhikale-Resume.pdf"><Icon name="file" /> Download résumé</a>
+          <a class="button outline" href="#projects">View projects <Icon name="arrow-down" /></a>
+        </div>
+        <p class="hero-profiles">
+          <a href={site.linkedin} target="_blank" rel="noreferrer">LinkedIn <Icon name="arrow-up-right" size={15} /></a>
+          <a href={site.github} target="_blank" rel="noreferrer">GitHub <Icon name="arrow-up-right" size={15} /></a>
+        </p>
+      </div>
+      <div class="portrait" data-portrait><div class="portrait-photo"><Image src={portrait} width={900} alt="Aditya Dhikale, in glasses and a navy suit" loading="eager" fetchpriority="high" quality={90} /></div></div>
+      <button class="motion-toggle" type="button" aria-label="Pause motion" title="Pause motion" data-motion-toggle hidden><Icon name="pause" size={16} /><Icon name="play" size={16} /></button>
+    </section>
+
+    <section class="facts frame" data-deal aria-label="At a glance">
+      {facts.map((fact) => <div class="fact"><p class="label">{fact.label}</p><h2>{fact.title}</h2><p>{fact.detail}</p></div>)}
+    </section>
+
+    <section id="about" class="about frame">
+      <p class="label">About</p>
+      <h2 class="statement" data-play>I like work that needs <span class="marker">technical detail</span> and an understanding of how <span class="marker">people, teams and processes</span> use a product.</h2>
+    </section>
+
+    <section id="experience" class="frame">
+      <div class="section-head"><p class="label">Experience</p><h2>Internal tools, logistics and operations.</h2></div>
+      <div class="roles" data-tabs>
+        <div class="role-list" role="tablist" aria-label="Roles" aria-orientation="vertical">
+          {experience.map((job, i) => <button type="button" role="tab" id={`tab-${job.id}`} aria-controls={`panel-${job.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+            <strong>{job.role}</strong><span class="role-line"><span>{job.company}</span><span>{job.dates}</span></span>
+          </button>)}
+        </div>
+        <div class="role-panels">
+          {experience.map((job, i) => <div class:list={['role-panel', { 'is-active': i === 0 }]} role="tabpanel" id={`panel-${job.id}`} aria-labelledby={`tab-${job.id}`} tabindex="0">
+            <h3>{job.role}</h3>
+            <p class="role-company">{job.company}</p>
+            <p>{job.summary}</p>
+            <ul class="duties">{job.duties.map((duty, i) => <li style={`--i:${i}`}><Icon name="check" /> {duty}</li>)}</ul>
+            <dl>{job.meta.map(([term, value]) => <div><dt>{term}</dt><dd>{value}</dd></div>)}</dl>
+          </div>)}
         </div>
       </div>
-    </section>
-
-    <section id="about" class="section-space">
-      <div class="site-shell bio-grid">
-        <div class="reveal"><div class="image-frame"><img src={profileImage.src} alt="Aditya Dhikale" width={profileImage.width} height={profileImage.height} loading="eager" /></div><div class="bio-details"><div><span>Based in</span>Mumbai, India</div><div><span>Learning across</span>Mumbai ↔ Dubai</div></div></div>
-        <div class="intro-copy reveal"><p class="eyebrow">About me</p><h2>Technology with business context.</h2><p>I like work that needs technical detail and an understanding of how people, teams, and processes use a product. I build web applications, automation, and data tools, while also learning how those systems fit into the wider business.</p><p>I have a B.Tech in Computer Science with Honours in Data Science and a Master of Global Business in Logistics & Supply Chain Management from SP Jain School of Global Management.</p><p><a class="pill" href="https://www.linkedin.com/in/aditya-dhikale-674643288/" target="_blank" rel="noreferrer">View LinkedIn <span>↗</span></a></p></div>
+      <div class="career" data-career>
+      <CareerFlow />
+      <ol class="milestones">
+        {milestones.map((item) => <li><time>{item.date}</time><strong>{item.title}</strong><span>{item.detail}</span></li>)}
+      </ol>
       </div>
     </section>
 
-    <section class="statement"><div class="site-shell statement-inner"><h2 class="reveal">Technology needs <em>context.</em></h2><p class="vertical-label">Product · Operations · Management</p></div></section>
-
-    <section id="projects" class="section-space">
-      <div class="site-shell">
-        <div class="work-header reveal"><div><p class="eyebrow">Projects</p><h2>Work so far.</h2></div><p>Fintech tools, reporting automation, dashboards, and web applications.</p></div>
-        <div class="project-list reveal">
-          {projects.map((project, index) => <article class="project"><span class="project-index">{String(index + 1).padStart(2, '0')}</span><div><p class="project-type">{project.type}</p><h3>{project.name}</h3>{project.stack && <div class="chip-row">{project.stack.map((item) => <span class="chip">{item}</span>)}</div>}</div><p class="project-description">{project.description}</p><div class="project-actions">{project.demo && <a class="project-action" href={project.demo} target="_blank" rel="noreferrer" aria-label={`${project.name} live project`}>Live <span>↗</span></a>}{project.github && <a class="project-action" href={project.github} target="_blank" rel="noreferrer" aria-label={`${project.name} source code on GitHub`}>Code <span>↗</span></a>}</div></article>)}
+    <section id="projects" class="frame">
+      <div class="section-head"><p class="label">Projects</p><h2>Fintech tools, reporting automation, dashboards and web apps.</h2></div>
+      <article class="featured" data-play data-replay>
+        <div>
+          <p class="project-type">{featured.type} <span class="origin">{origin(featured)}</span></p>
+          <h3>{featured.name}</h3>
+          <p>{featured.description}</p>
+          <ul class="chips" aria-label="Built with">{featured.stack.map((item) => <li>{item}</li>)}</ul>
+          <ProjectLinks project={featured} />
         </div>
+        <ProjectArt name={featured.art} />
+        <ProjectStory project={featured} />
+      </article>
+      <div class="cards">
+        {cards.map((project) => <article class={`card card-${project.art}`} data-play data-replay>
+          <div class="card-copy">
+            <p class="project-type">{project.type} <span class="origin">{origin(project)}</span></p>
+            <h3>{project.name}</h3>
+            <p>{project.description}</p>
+            <ul class="chips" aria-label="Built with">{project.stack.map((item) => <li>{item}</li>)}</ul>
+            <ProjectLinks project={project} />
+          </div>
+          <ProjectArt name={project.art} />
+          <ProjectStory project={project} />
+        </article>)}
+      </div>
+      <h3 class="more-title">More personal projects</h3>
+      <ul class="more">
+        {others.map((project) => <li>
+          <div><h4>{project.name}</h4><p class="project-type">{project.type}</p></div>
+          <div><p>{project.description}</p><p class="stack-line">{project.stack.join(', ')}</p></div>
+          <ProjectLinks project={project} />
+        </li>)}
+      </ul>
+    </section>
+
+    <section id="skills" class="frame">
+      <div class="section-head"><p class="label">Skills</p><h2>Software, data and supply chain.</h2></div>
+      <div class="skills" data-play>
+        {skills.map((group) => <div><span class="icon-tile"><Icon name={group.icon} size={22} /></span><h3>{group.title}</h3><ul>{group.items.map((item, i) => <li style={`--i:${i}`}><Icon name="check" size={17} /> {item}</li>)}</ul></div>)}
       </div>
     </section>
 
-    <section id="background" class="section-space" style="padding-top:0"><div class="site-shell two-column"><div class="reveal"><p class="eyebrow">Background</p><h2>Education and experience.</h2></div><div class="timeline reveal"><article><time>Current</time><div><h3>Operations Analyst Intern</h3><p>CREST Capital · Develops and tests internal software tools, improves existing applications, resolves workflow issues, and supports lead and client onboarding.</p></div></article><article><time>2025 — 2026</time><div><h3>Master of Global Business</h3><p>Logistics & Supply Chain Management · SP Jain School of Global Management · Mumbai–Dubai</p></div></article><article><time>2025</time><div><h3>Business Development Associate Intern</h3><p>EmberCore Ventures Pvt Ltd · Worked across sales, operations, and technology on process and reporting work.</p></div></article><article><time>2021 — 2025</time><div><h3>B.Tech, Computer Science</h3><p>Honours in Data Science · Fr. Conceicao Rodrigues College of Engineering · GPA 8.54/10</p></div></article></div></div></section>
-    <section id="contact" class="contact-hero"><div class="site-shell"><p class="eyebrow reveal">Contact</p><h2 class="reveal">Want to talk about a project or role?</h2><p class="hero-intro reveal">Email me if you are working on a web product, AI tool, automation, or an operations problem that needs better software.</p><p class="reveal"><a class="pill" href="mailto:adityadhikale2003@gmail.com">adityadhikale2003@gmail.com ↗</a></p></div></section>
+    <section id="education" class="frame">
+      <div class="section-head"><p class="label">Education</p><h2>Computer science, then global business.</h2></div>
+      <div class="education">
+        {education.map((item) => <article><span class="icon-tile"><Icon name="cap" size={22} /></span><p class="label">{item.dates}</p><h3>{item.title}</h3><p>{item.school}</p><p class="result"><span>{item.label}</span><strong>{item.value}</strong></p></article>)}
+      </div>
+      <div class="credentials">
+        <div class="certifications"><h3>Certifications and courses</h3><ul>{certifications.map(([title, issuer]) => <li><strong>{title}</strong>{issuer && <span>{issuer}</span>}</li>)}</ul></div>
+        <div class="leadership"><h3>Leadership</h3>{leadership.map((item) => <div><h4>{item.title}</h4><p class="label">{item.dates}</p><p>{item.detail}</p></div>)}</div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <Routes />
+      <div class="contact-card">
+        <span class="monogram" aria-hidden="true">AD</span>
+        <h2>Get in touch</h2>
+        <p>Email me about a role, a web product, an AI tool, or an operations problem that needs better software.</p>
+        <div class="button-row">
+          <a class="button primary" href={`mailto:${site.email}`}><Icon name="mail" /> {site.email}</a>
+          <button class="button outline" type="button" data-copy={site.email}><Icon name="copy" /> <span data-copy-label>Copy email</span></button>
+        </div>
+        <p class="sr-only" role="status" data-copy-status></p>
+      </div>
+    </section>
   </main>
   <Footer />
 </BaseLayout>
